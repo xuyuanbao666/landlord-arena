@@ -50,12 +50,15 @@ jobs:
           PY
           cp index.html style.css rules.js game.js manifest.webmanifest sw.js build/android/assets/
           cp -R icons build/android/assets/
+      - name: Set up Android SDK and command-line tools
+        uses: android-actions/setup-android@v3
       - name: Compile offline Android APK
         shell: bash
         run: |
           set -euo pipefail
-          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?Android SDK not configured}}"
+          command -v sdkmanager
+          sdkmanager --sdk_root="$SDK" "platforms;android-35" "build-tools;35.0.0"
           BT="$SDK/build-tools/35.0.0"
           JAR="$SDK/platforms/android-35/android.jar"
           cd build/android
@@ -118,17 +121,27 @@ jobs:
           keytool -genkeypair -keystore build-signing.jks -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Landlord Arena Test Build"
           "$BT/apksigner" sign --ks build-signing.jks --ks-pass pass:android --key-pass pass:android --out ../../dist/landlord-arena-android-v1.0.0.apk aligned.apk
           "$BT/apksigner" verify --verbose ../../dist/landlord-arena-android-v1.0.0.apk
-          "$BT/aapt" dump badging ../../dist/landlord-arena-android-v1.0.0.apk | head -n 20
+          "$BT/aapt" dump badging ../../dist/landlord-arena-android-v1.0.0.apk
+      - name: Save checksums
+        shell: bash
+        run: |
+          cd dist
+          sha256sum landlord-arena-* > SHA256SUMS.txt
+      - name: Upload installation packages as build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: landlord-arena-v1.0.0-installers
+          path: dist/
+          if-no-files-found: error
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          if gh release view v1.0.0 >/dev/null 2>&1; then
+          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo 'Release v1.0.0 already exists; refusing to overwrite it.'
             exit 0
           fi
           cd dist
-          sha256sum landlord-arena-* > SHA256SUMS.txt
-          gh release create v1.0.0 landlord-arena-android-v1.0.0.apk landlord-arena-web-v1.0.0.zip landlord-arena-play.html SHA256SUMS.txt --target "$GITHUB_SHA" --title "牌局 · 欢乐斗地主 v1.0.0" --notes "Android 6.0+：下载 APK 侧载（CI 临时测试签名，未来更新可能需先卸载）。Windows、macOS、Linux：下载独立 HTML 或 Web ZIP，用浏览器打开。iOS/iPadOS：通过 HTTPS 部署后添加到主屏幕。本版为单机游戏，不含真人联网或原生 iOS/桌面安装包。"
+          gh release create v1.0.0 landlord-arena-android-v1.0.0.apk landlord-arena-web-v1.0.0.zip landlord-arena-play.html SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "牌局 · 欢乐斗地主 v1.0.0" --notes "Android 6.0+：下载 APK 侧载（CI 临时测试签名，未来更新可能需先卸载）。Windows、macOS、Linux：下载独立 HTML 或 Web ZIP，用浏览器打开。iOS/iPadOS：通过 HTTPS 部署后添加到主屏幕。本版为单机游戏，不含真人联网或原生 iOS/桌面安装包。"
