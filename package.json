@@ -1,0 +1,1 @@
+{"name":"landlord-arena","version":"1.0.0","private":true,"description":"Cross-platform offline Dou Dizhu PWA","scripts":{"test":"node --test tests/rules.test.js","start":"python3 -m http.server 8080"},"license":"UNLICENSED"}
