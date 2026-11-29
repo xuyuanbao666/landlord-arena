@@ -50,17 +50,39 @@ jobs:
           PY
           cp index.html style.css rules.js game.js manifest.webmanifest sw.js build/android/assets/
           cp -R icons build/android/assets/
+      - name: Upload web packages independently
+        uses: actions/upload-artifact@v4
+        with:
+          name: landlord-arena-v1.0.0-web
+          path: |
+            dist/landlord-arena-web-v1.0.0.zip
+            dist/landlord-arena-play.html
+          if-no-files-found: error
+      - name: Publish web edition first
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create v1.0.0 dist/landlord-arena-web-v1.0.0.zip dist/landlord-arena-play.html --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "牌局 · 欢乐斗地主 v1.0.0" --notes "跨平台单机斗地主。网页版可直接下载，Android APK 将在编译及签名验证成功后追加。"
+          fi
       - name: Set up Android SDK and command-line tools
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+          log-accepted-android-sdk-licenses: 'false'
       - name: Compile offline Android APK
         shell: bash
         run: |
           set -euo pipefail
           SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?Android SDK not configured}}"
           command -v sdkmanager
-          sdkmanager --sdk_root="$SDK" "platforms;android-35" "build-tools;35.0.0"
           BT="$SDK/build-tools/35.0.0"
           JAR="$SDK/platforms/android-35/android.jar"
+          test -x "$BT/aapt2"
+          test -f "$JAR"
           cd build/android
           mkdir -p src/com/landlordarena/game classes dex res/drawable-nodpi
           cp assets/icons/icon-192.png res/drawable-nodpi/app_icon.png
@@ -139,9 +161,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo 'Release v1.0.0 already exists; refusing to overwrite it.'
-            exit 0
-          fi
           cd dist
-          gh release create v1.0.0 landlord-arena-android-v1.0.0.apk landlord-arena-web-v1.0.0.zip landlord-arena-play.html SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "牌局 · 欢乐斗地主 v1.0.0" --notes "Android 6.0+：下载 APK 侧载（CI 临时测试签名，未来更新可能需先卸载）。Windows、macOS、Linux：下载独立 HTML 或 Web ZIP，用浏览器打开。iOS/iPadOS：通过 HTTPS 部署后添加到主屏幕。本版为单机游戏，不含真人联网或原生 iOS/桌面安装包。"
+          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            for file in landlord-arena-android-v1.0.0.apk landlord-arena-web-v1.0.0.zip landlord-arena-play.html SHA256SUMS.txt; do
+              if ! gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fx "$file" >/dev/null; then
+                gh release upload v1.0.0 "$file" --repo "$GITHUB_REPOSITORY"
+              fi
+            done
+          else
+            gh release create v1.0.0 landlord-arena-android-v1.0.0.apk landlord-arena-web-v1.0.0.zip landlord-arena-play.html SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "牌局 · 欢乐斗地主 v1.0.0" --notes "跨平台单机斗地主"
+          fi
+          gh release edit v1.0.0 --repo "$GITHUB_REPOSITORY" --notes "Android 6.0+：下载 APK 侧载（CI 临时测试签名，未来更新可能需先卸载）。Windows、macOS、Linux：下载独立 HTML 或 Web ZIP，用浏览器打开。iOS/iPadOS：通过 HTTPS 部署后添加到主屏幕。本版为单机游戏，不含真人联网或原生 iOS/桌面安装包。"
