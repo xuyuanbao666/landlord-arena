@@ -1,63 +1,54 @@
-# 牌局 · 欢乐斗地主 / Landlord Arena
+<h1 align="center">牌局 · 欢乐斗地主</h1>
 
-一个零依赖、响应式、可离线安装的三人斗地主 PWA。你与两位电脑玩家对战，无登录、广告或真实金钱交易。
+<p align="center">一个人开桌，两位电脑玩家陪你叫分、出牌、算分。支持离线对局和本地战绩。</p>
 
-## 快速开始
+<p align="center">
+  <a href="https://github.com/xuyuanbao666/landlord-arena/releases/tag/v1.0.0">下载 v1.0.0</a> &nbsp;·&nbsp; <a href="rules.js">规则引擎</a> &nbsp;·&nbsp; <a href="tests/rules.test.js">对局测试</a> &nbsp;·&nbsp; <a href="README.en.md">English</a>
+</p>
 
-- 从 [v1.0.0 发布页](https://github.com/xuyuanbao666/landlord-arena/releases/tag/v1.0.0) 下载 Android APK、独立 HTML 或 Web ZIP；发布页也提供 `SHA256SUMS.txt` 校验文件。
-- 直接打开 `index.html` 即可在现代浏览器中进行单机游戏（本地文件模式不支持 PWA 安装与 Service Worker）。
-- 推荐在项目根目录运行 `python -m http.server 8080`，然后访问 `http://localhost:8080`。
-- 也可将全部文件部署到任意支持 HTTPS 的静态站点。首次联网打开后，可离线启动。
+<p align="center">
+  <img src="docs/readme/plane.svg" width="100%" alt="飞机带单示例。两组三张 3 和 4 组成主体，另带 7 和 8。">
+</p>
 
-## 游戏功能
+图里的 `333 444 + 7 8` 是一手飞机带单。相邻的两组三张组成主体，7 和 8 各作一张翅膀。
 
-- 54 张牌、三人各 17 张，剩余 3 张底牌；0–3 分竞叫地主。
-- 14 种牌型：单张、对子、三张、三带一、三带二、顺子、连对、飞机、飞机带单、飞机带对、四带二单、四带二对、炸弹、王炸。
-- 自动校验同牌型、同长度及压制关系；两人不出后重置牌权。
-- 两档电脑难度、队友合作、提示与循环提示、出牌音效。
-- 炸弹、王炸、春天翻倍与零和积分，地主分值为单个农民的两倍。
-- 本地战绩、积分及设置；窄屏自动分两行展示手牌。
-- 规则约定：顺子、连对、飞机主体不包含 2 或王；飞机单翅和四带二单可以使用同点数两张，飞机主体的点数不能再作为翅膀。每局由人类玩家率先叫分。
+## 选一种开局方式
 
-## 支持平台
-
-| 平台 | 使用方式 |
+| 场景 | 从 [v1.0.0 发布页](https://github.com/xuyuanbao666/landlord-arena/releases/tag/v1.0.0) 选择 |
 | --- | --- |
-| Android 6.0+ | 下载发布页中的测试签名 APK 安装；也可用 Chrome 等现代浏览器打开 HTTPS 站点并安装为 PWA |
-| iOS / iPadOS | Safari 打开 HTTPS 站点，分享 → 添加到主屏幕 |
-| Windows / macOS / Linux | 下载独立 HTML 后用浏览器打开，或解压 Web ZIP 后打开 `index.html`；通过 HTTPS 访问时，支持 PWA 安装的 Chrome / Edge 可安装为独立窗口 |
-| Web | 现代浏览器，无需下载额外运行库 |
+| 电脑上直接玩 | 下载 `landlord-arena-play.html`，用浏览器打开 |
+| Android 6.0 及以上 | 下载 `landlord-arena-android-v1.0.0.apk`。测试签名可能与后续版本不兼容 |
+| 部署网站或安装 PWA | 解压 `landlord-arena-web-v1.0.0.zip`，发布到 HTTPS 静态站点 |
+| 校验下载 | 对照同页 `SHA256SUMS.txt` 中对应文件的摘要 |
 
-Android APK 使用 CI 临时测试签名。若后续版本的签名不同，升级时可能需先卸载旧版。此版本不提供 IPA、EXE 或 DMG，不包含网络匹配和联机对战服务器。各浏览器安装能力取决于系统版本及设置。
+也可以下载仓库直接打开 [index.html](index.html)。本地文件可以玩单局，安装和离线缓存需要经浏览器支持的安全来源访问。通过 HTTPS 打开后，iPhone 和 iPad 可在 Safari 分享菜单里选择「添加到主屏幕」。
 
-## 发布到 GitHub Pages
+## 一局如何结算
 
-1. 创建一个新仓库（建议 `landlord-arena`），将本目录中的文件及子目录完整上传到 `main` 分支。
-2. 打开仓库 Settings → Pages，选择 Deploy from a branch → `main` → `/ (root)` → Save。
-3. Pages 构建成功后打开页面，首次访问完成资源缓存。所有相对路径均兼容项目级 Pages 地址。
-4. 后续版本更新时需同步修改 `sw.js` 中的缓存版本，避免旧缓存影响更新。
+1. 54 张牌，每人 17 张，留 3 张底牌。你先叫分，取值 0 到 3。地主获得底牌。
+2. 跟牌时比较牌型、长度和点数。连续两家不出后，最后出牌者重新获得牌权。提示按钮可以轮换可用出牌。
+3. 炸弹、王炸和春天可使分数翻倍。地主一方承担或获得单个农民两倍的分数，三人的积分变化合计为零。
 
-## 目录
+<details>
+<summary>查看 14 种牌型与本桌约定</summary>
 
-```text
-index.html            页面与游戏对话框
-style.css             响应式牌桌、触控手牌
-rules.js              独立规则引擎、合法出牌生成、AI 决策
-game.js               发牌、竞叫、轮转、提示、积分与界面状态
-manifest.webmanifest  PWA 安装清单
-sw.js                 离线资源缓存
-icons/                SVG 和 PNG 应用图标
-tests/rules.test.js    Node.js 规则与整局模拟测试
-```
+| 类型 | 牌型 |
+| --- | --- |
+| 基础牌 | 单张、对子、三张、三带一、三带二 |
+| 连续牌 | 顺子、连对、飞机、飞机带单、飞机带对 |
+| 四张与特殊牌 | 四带二单、四带二对、炸弹、王炸 |
 
-## 测试
+顺子、连对、飞机主体不能含 2 或王。飞机单翅与四带二单可带同点数两张，飞机主体点数不能重复用作翅膀。两档电脑使用启发式策略，不查看对方的具体手牌。游戏没有联网匹配或真钱交易。
 
-安装 Node.js 18 或更新版本，无需 npm install：
+</details>
+
+## 运行与检查
+
+[规则引擎](rules.js) 负责牌型比较、可行出牌和电脑决策。[牌桌](game.js) 处理发牌、叫分、提示与积分。Node.js 18 及以上可直接运行测试，无需安装依赖。
 
 ```sh
 npm test
+python -m http.server 8080 --bind 127.0.0.1
 ```
 
-覆盖牌型识别、比较、随机 12 张手牌穷举合法牌型、100 局模拟 AI 对局的牌张守恒及终止性。
-
-AI 使用启发式决策，不读取对手具体牌面，难度并非专业比赛水平。
+打开 <http://127.0.0.1:8080/>。测试对随机 12 张手牌穷举组合，并模拟 100 局检查牌张守恒和终局。部署时保留 [安装清单](manifest.webmanifest)、图标和 [离线缓存脚本](sw.js)，更新静态文件时同步更新缓存版本。

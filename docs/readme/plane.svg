@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 252" width="1080" height="252" role="img" aria-labelledby="title desc">
+  <title id="title">Landlord Arena · Airplane with single wings</title>
+    <desc id="desc">Two consecutive triplets of threes and fours travel with a seven and an eight.</desc>
+  <defs>
+    <linearGradient id="base" x2="100%" y2="0">
+    <stop stop-color="#0e3632"/>
+    <stop offset="1" stop-color="#216657"/>
+    </linearGradient>
+    <clipPath id="frame">
+    <rect width="1080" height="252" rx="18"/>
+    </clipPath>
+
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1080" height="252" fill="url(#base)"/>
+    <text x="47" y="49" fill="#9ddacf" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="start" letter-spacing="3">LANDLORD ARENA</text>
+    <text x="44" y="115" fill="#fbf6e9" font-family="Arial,Helvetica,sans-serif" font-size="45" font-weight="700" text-anchor="start" letter-spacing="0">Two triplets</text>
+    <text x="45" y="164" fill="#f8c776" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="700" text-anchor="start" letter-spacing="0">+ two singles</text>
+    <text x="46" y="213" fill="#c9e2da" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0">A legal eight-card play</text>
+    <circle cx="804" cy="341" r="125" fill="none" stroke="#8ac2af" stroke-width="1.4" opacity="0.17"/>
+    <circle cx="804" cy="341" r="162" fill="none" stroke="#8ac2af" stroke-width="1.4" opacity="0.17"/>
+    <circle cx="804" cy="341" r="200" fill="none" stroke="#8ac2af" stroke-width="1.4" opacity="0.17"/>
+    <circle cx="804" cy="341" r="238" fill="none" stroke="#8ac2af" stroke-width="1.4" opacity="0.17"/>
+    <circle cx="804" cy="341" r="278" fill="none" stroke="#8ac2af" stroke-width="1.4" opacity="0.17"/>
+    <g transform="translate(422 59) rotate(-7.3500000000000005 56 160)" opacity="1">
+    <rect x="1" y="5" width="111" height="145" rx="11" fill="#0d211e" stroke="none" stroke-width="1" opacity="0.4"/>
+    <rect x="0" y="0" width="111" height="145" rx="11" fill="#fff8ea" stroke="#e4ded0" stroke-width="1.1" opacity="1"/>
+    <text x="13" y="42" fill="#132e32" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">3</text>
+    <path d="M25 54C6 71 11 82 23 75L20 82H30L27 75C41 81 41 67 25 54Z" fill="#132e32" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+    </g>
+    <g transform="translate(487 53) rotate(-5.25 56 160)" opacity="1">
+    <rect x="1" y="5" width="111" height="145" rx="11" fill="#0d211e" stroke="none" stroke-width="1" opacity="0.4"/>
+    <rect x="0" y="0" width="111" height="145" rx="11" fill="#fff8ea" stroke="#e4ded0" stroke-width="1.1" opacity="1"/>
+    <text x="13" y="42" fill="#bd3c3a" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">3</text>
+    <path d="M25 54L36 68L25 82L14 68Z" fill="#bd3c3a" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+    </g>
+    <g transform="translate(552 49) rotate(-3.1500000000000004 56 160)" opacity="1">
+    <rect x="1" y="5" width="111" height="145" rx="11" fill="#0d211e" stroke="none" stroke-width="1" opacity="0.4"/>
+    <rect x="0" y="0" width="111" height="145" rx="11" fill="#fff8ea" stroke="#e4ded0" stroke-width="1.1" opacity="1"/>
+    <text x="13" y="42" fill="#bd3c3a" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">3</text>
+    <path d="M25 80C19 74 7 65 13 58Q19 52 25 59Q33 51 38 59C42 66 32 75 25 80Z" fill="#bd3c3a" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+    </g>
+    <g transform="translate(617 47) rotate(-1.05 56 160)" opacity="1">
+    <rect x="1" y="5" width="111" height="145" rx="11" fill="#0d211e" stroke="none" stroke-width="1" opacity="0.4"/>
+    <rect x="0" y="0" width="111" height="145" rx="11" fill="#fff8ea" stroke="#e4ded0" stroke-width="1.1" opacity="1"/>
+    <text x="13" y="42" fill="#132e32" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">4</text>
+    <path d="M25 54C6 71 11 82 23 75L20 82H30L27 75C41 81 41 67 25 54Z" fill="#132e32" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+    </g>
+    <g transform="translate(682 47) rotate(1.05 56 160)" opacity="1">
+    <rect x="1" y="5" width="111" height="145" rx="11" fill="#0d211e" stroke="none" stroke-width="1" opacity="0.4"/>
+    <rect x="0" y="0" width="111" height="145" rx="11" fill="#fff8ea" stroke="#e4ded0" stroke-width="1.1" opacity="1"/>
+    <text x="13" y="42" fill="#bd3c3a" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">4</text>
+    <path d="M25 54L36 68L25 82L14 68Z" fill="#bd3c3a" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+    </g>
+    <g transform="translate(747 49) rotate(3.1500000000000004 56 160)" opacity="1">
+    <rect x="1" y="5" width="111" height="145" rx="11" fill="#0d211e" stroke="none" stroke-width="1" opacity="0.4"/>
+    <rect x="0" y="0" width="111" height="145" rx="11" fill="#fff8ea" stroke="#e4ded0" stroke-width="1.1" opacity="1"/>
+    <text x="13" y="42" fill="#bd3c3a" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">4</text>
+    <path d="M25 80C19 74 7 65 13 58Q19 52 25 59Q33 51 38 59C42 66 32 75 25 80Z" fill="#bd3c3a" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+    </g>
+    <g transform="translate(838 53) rotate(5.25 56 160)" opacity="1">
+    <rect x="1" y="5" width="111" height="145" rx="11" fill="#0d211e" stroke="none" stroke-width="1" opacity="0.4"/>
+    <rect x="0" y="0" width="111" height="145" rx="11" fill="#fff8ea" stroke="#e4ded0" stroke-width="1.1" opacity="1"/>
+    <text x="13" y="42" fill="#132e32" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">7</text>
+    <path d="M25 54C6 71 11 82 23 75L20 82H30L27 75C41 81 41 67 25 54Z" fill="#132e32" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+    </g>
+    <g transform="translate(903 59) rotate(7.3500000000000005 56 160)" opacity="1">
+    <rect x="1" y="5" width="111" height="145" rx="11" fill="#0d211e" stroke="none" stroke-width="1" opacity="0.4"/>
+    <rect x="0" y="0" width="111" height="145" rx="11" fill="#fff8ea" stroke="#e4ded0" stroke-width="1.1" opacity="1"/>
+    <text x="13" y="42" fill="#bd3c3a" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">8</text>
+    <path d="M25 54L36 68L25 82L14 68Z" fill="#bd3c3a" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+    </g>
+    <path d="M430 221L793 221" fill="none" stroke="#93d3be" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+    <path d="M839 221L1012 221" fill="none" stroke="#f8c776" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+  </g>
+</svg>
